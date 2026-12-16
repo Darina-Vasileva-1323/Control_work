@@ -1,0 +1,66 @@
+﻿<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+        x:Class="Control_work.MainWindow"
+        Background="#ffffff"
+        Foreground="Black"
+        Title="Control_work">
+
+    <Grid RowDefinitions="Auto,*,Auto">
+
+        <!-- Верхнее меню -->
+        <StackPanel Grid.Row="0" Background="#96baf3">
+            <Menu>
+                <MenuItem Header="File">
+                    <MenuItem Header="New"/>
+                    <MenuItem Header="Open"/>
+                    <Separator/>
+                    <MenuItem Header="Exit"/>
+                </MenuItem>
+                <MenuItem Header="Help">
+                    <MenuItem Header="About"/>
+                </MenuItem>
+            </Menu>
+        </StackPanel>
+
+        <!-- Основная область контента -->
+        <Grid Grid.Row="1" ColumnDefinitions="*,600">
+            <!-- Левая панель навигации -->
+            <StackPanel Grid.Column="0" Background="#4682B4" Margin="3">
+                <TextBlock>Item 1</TextBlock>
+                <TextBlock>Item 2</TextBlock>
+                <TextBlock>Item 3</TextBlock>
+                <TextBlock>Item 4</TextBlock>
+                <TextBlock>Item 5</TextBlock>
+            </StackPanel>
+
+            <StackPanel Grid.Column="1">
+
+
+                <StackPanel Orientation="Horizontal" Width="400" Height="40">
+                    <Label Content=""/>
+                </StackPanel>
+
+                <StackPanel Orientation="Horizontal" Width="400" Height="50" >
+                    <Label Content="Введите фамилию:  " Classes="Input"/>
+                    <TextBox Width="200" x:Name="InputLastName" Classes="Input"/>
+
+                </StackPanel>
+                <StackPanel Orientation="Horizontal" Width="400" Height="20">
+                    <Label Content=""/>
+                </StackPanel>
+
+
+                <!-- Нижние кнопки -->
+                <StackPanel />
+
+            </StackPanel>
+        </Grid>
+        <!-- Статус‑бар -->
+        <StackPanel Grid.Row="2"  Background="#B0C4DE" Height="30" Orientation="Horizontal">
+            <TextBlock x:Name="StatusBar" VerticalAlignment="Center" Margin="8,0"/>
+        </StackPanel>
+    </Grid>
+</Window>
