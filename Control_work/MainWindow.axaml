@@ -1,65 +1,66 @@
 ﻿<Window xmlns="https://github.com/avaloniaui"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
-        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-        mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
         x:Class="Control_work.MainWindow"
-        Background="#ffffff"
-        Foreground="Black"
-        Title="Control_work">
+        Width="800" Height="480"
+        MinWidth="650" MinHeight="460"
+        RequestedThemeVariant="Light"
+        Background="#F7F7FD"
+        Title="Анализ успеваемости">
+
+    <Window.Resources>
+        <Color x:Key="SystemAccentColor">#5B5BD6</Color>
+        <SolidColorBrush x:Key="AccentButtonBackground" Color="#5B5BD6"/>
+        <SolidColorBrush x:Key="AccentButtonBackgroundPointerOver" Color="#4A4AC0"/>
+        <SolidColorBrush x:Key="AccentButtonBackgroundPressed" Color="#3C3CA3"/>
+    </Window.Resources>
 
     <Grid RowDefinitions="Auto,*,Auto">
 
-        <!-- Верхнее меню -->
-        <StackPanel Grid.Row="0" Background="#a4aaf9">
-            <Menu>
-                <MenuItem Header="File">
-                    <MenuItem Header="New"/>
-                    <MenuItem Header="Open"/>
-                    <Separator/>
-                    <MenuItem Header="Exit"/>
-                </MenuItem>
-                <MenuItem Header="Help">
-                    <MenuItem Header="About"/>
-                </MenuItem>
-            </Menu>
-        </StackPanel>
+        <!-- Меню -->
+        <Menu Grid.Row="0" Background="#C7C9F5">
+            <MenuItem Header="Расчёт">
+                <MenuItem Header="Рассчитать"/>
+                <MenuItem Header="Очистить"/>
+                <Separator/>
+                <MenuItem Header="Выход"/>
+            </MenuItem>
+        </Menu>
 
-        <!-- Основная область контента -->
-        <Grid Grid.Row="1" ColumnDefinitions="*,600">
-            <!-- Левая панель навигации -->
-            <StackPanel Grid.Column="0" Background="#8280ff" Margin="3">
-                <TextBlock>Item 1</TextBlock>
-                <TextBlock>Item 2</TextBlock>
-                <TextBlock>Item 3</TextBlock>
-                <TextBlock>Item 4</TextBlock>
-                <TextBlock>Item 5</TextBlock>
+        <Grid Grid.Row="1" ColumnDefinitions="260,*">
+
+            <!-- Выбор расчёта -->
+            <StackPanel Grid.Column="0" Background="#E6E7FB">
+                <StackPanel Margin="15" Spacing="10">
+                    <TextBlock Text="Показатель" FontWeight="Bold" FontSize="16" Foreground="#2E2E6E"/>
+                    <RadioButton x:Name="AverageRadio" Content="Средний балл" IsChecked="True"/>
+                    <RadioButton x:Name="AbsoluteRadio" Content="Абсолютная успеваемость"/>
+                    <RadioButton x:Name="QualityRadio" Content="Качественная успеваемость"/>
+                    <RadioButton x:Name="CountRadio" Content="Количество оценок"/>
+                </StackPanel>
             </StackPanel>
 
-            <StackPanel Grid.Column="1">
+            <!-- Ввод и результат -->
+            <StackPanel Grid.Column="1" Margin="20" Spacing="10">
+                <TextBlock Text="Оценки подряд, например 45354523:"/>
+                <TextBox x:Name="InputGrades" Width="320" HorizontalAlignment="Left"/>
 
+                <CheckBox x:Name="TotalCheck" Content="Вывести общее число работ"/>
 
-                <StackPanel Orientation="Horizontal" Width="400" Height="40">
-                    <Label Content=""/>
+                <StackPanel Orientation="Horizontal" Spacing="10">
+                    <Button Content="Рассчитать" Classes="accent" IsDefault="True"/>
+                    <Button Content="Очистить"/>
                 </StackPanel>
 
-                <StackPanel Orientation="Horizontal" Width="400" Height="50" >
-                    <Label Content="Текст:  " Classes="Input"/>
-                    <TextBox Width="200" x:Name="InputLastName" Classes="Input"/>
-
-                </StackPanel>
-                <StackPanel Orientation="Horizontal" Width="400" Height="20">
-                    <Label Content=""/>
-                </StackPanel>
-
-
-                <!-- Нижние кнопки -->
-                <StackPanel />
-
+                <Border Background="White" BorderBrush="#C7C9F5" BorderThickness="1"
+                        CornerRadius="8" Padding="12" MinHeight="70">
+                    <TextBlock x:Name="ResultText" TextWrapping="Wrap" FontSize="16" Foreground="#2E2E6E"/>
+                </Border>
             </StackPanel>
         </Grid>
-        <!-- Статус‑бар -->
-        <StackPanel Grid.Row="2"  Background="#a4aaf9" Height="30" Orientation="Horizontal">
-        </StackPanel>
+
+        <!-- Статус-бар -->
+        <Border Grid.Row="2" Background="#C7C9F5" Height="30">
+            <TextBlock x:Name="StatusBar" Text="Введите данные" VerticalAlignment="Center" Margin="8,0"/>
+        </Border>
     </Grid>
 </Window>
