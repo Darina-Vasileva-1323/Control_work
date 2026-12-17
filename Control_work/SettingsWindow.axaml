@@ -1,0 +1,29 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="Control_work.SettingsWindow"
+        Width="320" Height="330"
+        CanResize="False"
+        WindowStartupLocation="CenterOwner"
+        RequestedThemeVariant="Light"
+        Title="Настройки">
+
+	<StackPanel Margin="20" Spacing="8">
+		<TextBlock Text="Цвет фона" FontWeight="Bold"/>
+		<StackPanel Spacing="4">
+			<RadioButton x:Name="LavenderRadio" Content="Лавандовый" IsChecked="True"/>
+			<RadioButton x:Name="MintRadio" Content="Мятный"/>
+			<RadioButton x:Name="PinkRadio" Content="Розовый"/>
+		</StackPanel>
+
+		<TextBlock Text="Тема" FontWeight="Bold" Margin="0,8,0,0"/>
+		<StackPanel Spacing="4">
+			<RadioButton x:Name="LightRadio" Content="Светлая" IsChecked="True"/>
+			<RadioButton x:Name="DarkRadio" Content="Тёмная"/>
+		</StackPanel>
+
+		<StackPanel Orientation="Horizontal" Spacing="10" HorizontalAlignment="Right" Margin="0,10,0,0">
+			<Button Content="Применить" Click="Apply_Click" IsDefault="True"/>
+			<Button Content="Отмена" Click="Cancel_Click" IsCancel="True"/>
+		</StackPanel>
+	</StackPanel>
+</Window>
