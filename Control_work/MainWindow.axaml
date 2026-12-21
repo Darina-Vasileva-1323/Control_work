@@ -13,37 +13,32 @@
         <Menu Grid.Row="0" Background="#C7C9F5">
             <MenuItem Header="Меню">
                 <MenuItem x:Name="AverageMenuItem" Header="Средний балл" Click="Average_Click"/>
-                <MenuItem x:Name="TotalMenuItem" Header="Всего оценок" Click="Total_Click"/>
                 <MenuItem x:Name="AbsoluteMenuItem" Header="Абсолютная успеваемость" Click="Absolute_Click"/>
                 <MenuItem x:Name="QualityMenuItem" Header="Качественная успеваемость" Click="Quality_Click"/>
-                <Separator/>
-                <MenuItem x:Name="ExitMenuItem" Header="Выход" Click="Exit_Click"/>
             </MenuItem>
             <MenuItem Header="Настройки">
                 <MenuItem x:Name="SettingsMenuItem" Header="Параметры окна" Click="Settings_Click"/>
             </MenuItem>
-            <MenuItem Header="Вид">
-                <MenuItem x:Name="ToolbarMenuItem" Header="Скрыть панель инструментов" Click="Toolbar_Click"/>
-            </MenuItem>
-            <MenuItem Header="Справка">
-                <MenuItem x:Name="AboutMenuItem" Header="О программе" Click="About_Click"/>
-            </MenuItem>
         </Menu>
-
-        <!-- Панель инструментов: 4 кнопки-функции -->
-        <Border x:Name="ToolbarPanel" Grid.Row="1" Background="#E6E7FB" Padding="10">
-            <StackPanel Orientation="Horizontal" Spacing="10">
-                <Button x:Name="AverageButton" Content="Средний балл" Click="Average_Click"/>
-                <Button x:Name="TotalButton" Content="Всего оценок" Click="Total_Click"/>
-                <Button x:Name="AbsoluteButton" Content="Абсолютная успеваемость" Click="Absolute_Click"/>
-                <Button x:Name="QualityButton" Content="Качественная успеваемость" Click="Quality_Click"/>
-            </StackPanel>
-        </Border>
 
         <!-- Ввод и результат -->
         <StackPanel Grid.Row="2" Margin="25" Spacing="12">
-            <TextBlock Text="Оценки подряд, например 45354523:"/>
-            <TextBox x:Name="InputGrades" Width="360" HorizontalAlignment="Left"/>
+            <TextBlock Text="Введите количество каждой оценки:"/>
+
+            <Grid ColumnDefinitions="Auto,Auto,Auto,Auto" RowDefinitions="Auto,Auto"
+                  ColumnSpacing="12" RowSpacing="8" HorizontalAlignment="Left">
+                <TextBlock Grid.Row="0" Grid.Column="0" Text="«5»:" VerticalAlignment="Center"/>
+                <TextBox Grid.Row="0" Grid.Column="1" x:Name="InputFive" Width="80"/>
+
+                <TextBlock Grid.Row="0" Grid.Column="2" Text="«4»:" VerticalAlignment="Center"/>
+                <TextBox Grid.Row="0" Grid.Column="3" x:Name="InputFour" Width="80"/>
+
+                <TextBlock Grid.Row="1" Grid.Column="0" Text="«3»:" VerticalAlignment="Center"/>
+                <TextBox Grid.Row="1" Grid.Column="1" x:Name="InputThree" Width="80"/>
+
+                <TextBlock Grid.Row="1" Grid.Column="2" Text="«2»:" VerticalAlignment="Center"/>
+                <TextBox Grid.Row="1" Grid.Column="3" x:Name="InputTwo" Width="80"/>
+            </Grid>
 
             <CheckBox x:Name="TotalCheck" Content="Вывести общее число работ"/>
 
@@ -51,8 +46,6 @@
                     CornerRadius="8" Padding="12" MinHeight="110">
                 <TextBlock x:Name="ResultText" TextWrapping="Wrap" FontSize="16" Foreground="#2E2E6E"/>
             </Border>
-
-            <Button x:Name="ExitButton" Content="Выход" Click="Exit_Click"/>
         </StackPanel>
 
         <!-- Статус-бар -->
