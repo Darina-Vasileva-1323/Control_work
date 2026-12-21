@@ -1,152 +1,134 @@
 ﻿using Avalonia.Controls;
 using Avalonia.Interactivity;
 using Avalonia.Media;
-using Avalonia.Styling;
-using System;
-using System.IO;
 
 namespace Control_work;
 
 public partial class MainWindow : Window
 {
+    private string backColor = SettingsWindow.Lavender;
+
     public MainWindow()
     {
         InitializeComponent();
-        LoadSettings();
-        ApplySettings();
     }
 
-    private readonly string settingsPath = Path.Combine(AppContext.BaseDirectory, "settings.txt");
-    private string backColor = SettingsWindow.Lavender;
-    private bool dark;
-
-    private async void Settings_Click(object? sender, RoutedEventArgs e)
+    private void Average_Click(object? sender, RoutedEventArgs e)
     {
-        var window = new SettingsWindow();
-        window.SetValues(backColor, dark);
-
-        // ShowDialog делает окно модальным
-        if (await window.ShowDialog<bool>(this))
+        if (!ReadGrades(out int five, out int four, out int three, out int two))
         {
-            backColor = window.SelectedColor;
-            dark = window.IsDark;
-            ApplySettings();
-            SaveSettings();
-        }
-    }
-
-    private void ApplySettings()
-    {
-        RequestedThemeVariant = dark ? ThemeVariant.Dark : ThemeVariant.Light;
-        Background = Brush.Parse(SettingsWindow.GetBackground(backColor, dark));
-    }
-
-    private void SaveSettings()
-    {
-        try
-        {
-            File.WriteAllLines(settingsPath, new[] { backColor, dark ? "dark" : "light" });
-            StatusBar.Text = "Настройки сохранены";
-        }
-        catch (Exception ex) when (ex is IOException || ex is UnauthorizedAccessException)
-        {
-            StatusBar.Text = "Не удалось сохранить настройки";
-        }
-    }
-
-    private void LoadSettings()
-    {
-        try
-        {
-            if (!File.Exists(settingsPath)) return;
-
-            string[] lines = File.ReadAllLines(settingsPath);
-            if (lines.Length < 2) return;
-
-            // Берём только известные значения, чтобы испорченный файл не сломал запуск
-            if (lines[0] == SettingsWindow.Mint || lines[0] == SettingsWindow.Pink)
-                backColor = lines[0];
-            dark = lines[1] == "dark";
-        }
-        catch (Exception ex) when (ex is IOException || ex is UnauthorizedAccessException)
-        {
-            StatusBar.Text = "Не удалось загрузить настройки";
-        }
-    }
-
-    private void Calculate_Click(object? sender, RoutedEventArgs e)
-    {
-        int five = 0, four = 0, three = 0, two = 0;
-
-        foreach (char c in InputGrades.Text ?? "")
-        {
-            if (c == '5') five++;
-            else if (c == '4') four++;
-            else if (c == '3') three++;
-            else if (c == '2') two++;
-            else if (c != ' ' && c != ',')
-            {
-                ShowError($"Недопустимый символ «{c}». Вводите только оценки 2, 3, 4 и 5.");
-                return;
-            }
-        }
-
-        int total = five + four + three + two;
-        if (total == 0)
-        {
-            ShowError("Введите хотя бы одну оценку.");
             return;
         }
+        int total = five + four + three + two;
 
-        string result;
-        if (AverageRadio.IsChecked == true)
-        {
-            double average = (5.0 * five + 4 * four + 3 * three + 2 * two) / total;
-            result = $"Средний балл: {average:F2}";
-        }
-        else if (AbsoluteRadio.IsChecked == true)
-        {
-            double absolute = 100.0 * (five + four + three) / total;
-            result = $"Абсолютная успеваемость: {absolute:F1} %";
-        }
-        else if (CountRadio.IsChecked == true)
-        {
-            result = $"Оценок «5»: {five}\nОценок «4»: {four}\nОценок «3»: {three}\nОценок «2»: {two}";
-        }
-        else
-        {
-            double quality = 100.0 * (five + four) / total;
-            result = $"Качественная успеваемость: {quality:F1} %";
-        }
+        double average = (5.0 * five + 4 * four + 3 * three + 2 * two) / total;
 
-        if (TotalCheck.IsChecked == true)
-        {
-            result += $"\nВсего работ: {total}";
-        }
-        ShowResult(result);
+        string result = "Средний балл: " + average.ToString("F2");
+        ShowResult(AddTotal(result, total));
     }
 
-    private void ShowResult(string text)
+    private void Absolute_Click(object? sender, RoutedEventArgs e)
     {
-        ResultText.Text = text;
+        if (!ReadGrades(out int five, out int four, out int three, out int two))
+        {
+            return;
+        }
+        int total = five + four + three + two;
+
+        double absolute = 100.0 * (five + four + three) / total;
+
+        string result = "Абсолютная успеваемость: " + absolute.ToString("F1") + " %";
+        ShowResult(AddTotal(result, total));
+    }
+
+    private void Quality_Click(object? sender, RoutedEventArgs e)
+    {
+        if (!ReadGrades(out int five, out int four, out int three, out int two))
+        {
+            return;
+        }
+        int total = five + four + three + two;
+
+        double quality = 100.0 * (five + four) / total;
+
+        string result = "Качественная успеваемость: " + quality.ToString("F1") + " %";
+        ShowResult(AddTotal(result, total));
+    }
+
+    // Читает количество оценок из четырёх полей и проверяет ввод.
+    private bool ReadGrades(out int five, out int four, out int three, out int two)
+    {
+        five = 0;
+        four = 0;
+        three = 0;
+        two = 0;
+
+        if (!TryReadCount(InputFive, "5", out five)) return false;
+        if (!TryReadCount(InputFour, "4", out four)) return false;
+        if (!TryReadCount(InputThree, "3", out three)) return false;
+        if (!TryReadCount(InputTwo, "2", out two)) return false;
+
+        if (five + four + three + two == 0)
+        {
+            ShowError("Введите хотя бы одну оценку.");
+            return false;
+        }
+
+        return true;
+    }
+
+    // Читает одно неотрицательное целое из поля; пустое поле = 0.
+    private bool TryReadCount(TextBox box, string grade, out int count)
+    {
+        count = 0;
+        string text = (box.Text ?? "").Trim();
+
+        if (text.Length == 0)
+        {
+            return true;
+        }
+
+        if (!int.TryParse(text, out count) || count < 0)
+        {
+            count = 0;
+            ShowError("Для оценки «" + grade + "» введите целое неотрицательное число.");
+            return false;
+        }
+
+        return true;
+    }
+
+    private string AddTotal(string result, int total)
+    {
+        if (TotalCheck.IsChecked == true)
+        {
+            result += "\nВсего работ: " + total;
+        }
+        return result;
+    }
+
+    private void ShowResult(string result)
+    {
+        ResultText.Text = result;
         StatusBar.Text = "Расчёт выполнен";
     }
 
-    private void ShowError(string text)
+    private void ShowError(string message)
     {
-        ResultText.Text = text;
+        ResultText.Text = message;
         StatusBar.Text = "Ошибка ввода";
     }
 
-    private void Clear_Click(object? sender, RoutedEventArgs e)
+    private async void Settings_Click(object? sender, RoutedEventArgs e)
     {
-        InputGrades.Text = "";
-        ResultText.Text = "";
-        StatusBar.Text = "Введите данные";
-    }
+        var settings = new SettingsWindow();
+        settings.SetValues(backColor, Width);
 
-    private void Exit_Click(object? sender, RoutedEventArgs e)
-    {
-        Close();
+        if (await settings.ShowDialog<bool>(this))
+        {
+            backColor = settings.SelectedColor;
+            Background = Brush.Parse(backColor);
+            Width = settings.SelectedWidth;
+        }
     }
 }

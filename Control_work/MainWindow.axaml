@@ -1,84 +1,56 @@
 ﻿<Window xmlns="https://github.com/avaloniaui"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         x:Class="Control_work.MainWindow"
-        Width="800" Height="480"
-        MinWidth="650" MinHeight="460"
+        Width="800" Height="460"
+        MinWidth="700" MinHeight="420"
         RequestedThemeVariant="Light"
         Background="#F7F7FD"
         Title="Анализ успеваемости">
 
-	<Window.Resources>
-		<ResourceDictionary>
-			<ResourceDictionary.ThemeDictionaries>
-				<ResourceDictionary x:Key="Light">
-					<SolidColorBrush x:Key="BarBrush" Color="#C7C9F5"/>
-					<SolidColorBrush x:Key="SideBrush" Color="#E6E7FB"/>
-					<SolidColorBrush x:Key="TitleBrush" Color="#2E2E6E"/>
-					<SolidColorBrush x:Key="CardBrush" Color="#FFFFFF"/>
-				</ResourceDictionary>
-				<ResourceDictionary x:Key="Dark">
-					<SolidColorBrush x:Key="BarBrush" Color="#34346B"/>
-					<SolidColorBrush x:Key="SideBrush" Color="#25254A"/>
-					<SolidColorBrush x:Key="TitleBrush" Color="#E6E7FB"/>
-					<SolidColorBrush x:Key="CardBrush" Color="#2C2C44"/>
-				</ResourceDictionary>
-			</ResourceDictionary.ThemeDictionaries>
+    <Grid RowDefinitions="Auto,Auto,*,Auto">
 
-			<Color x:Key="SystemAccentColor">#5B5BD6</Color>
-			<SolidColorBrush x:Key="AccentButtonBackground" Color="#5B5BD6"/>
-			<SolidColorBrush x:Key="AccentButtonBackgroundPointerOver" Color="#4A4AC0"/>
-			<SolidColorBrush x:Key="AccentButtonBackgroundPressed" Color="#3C3CA3"/>
-		</ResourceDictionary>
-	</Window.Resources>
+        <!-- Главное меню -->
+        <Menu Grid.Row="0" Background="#C7C9F5">
+            <MenuItem Header="Меню">
+                <MenuItem x:Name="AverageMenuItem" Header="Средний балл" Click="Average_Click"/>
+                <MenuItem x:Name="AbsoluteMenuItem" Header="Абсолютная успеваемость" Click="Absolute_Click"/>
+                <MenuItem x:Name="QualityMenuItem" Header="Качественная успеваемость" Click="Quality_Click"/>
+            </MenuItem>
+            <MenuItem Header="Настройки">
+                <MenuItem x:Name="SettingsMenuItem" Header="Параметры окна" Click="Settings_Click"/>
+            </MenuItem>
+        </Menu>
 
-	<Grid RowDefinitions="Auto,*,Auto">
+        <!-- Ввод и результат -->
+        <StackPanel Grid.Row="2" Margin="25" Spacing="12">
+            <TextBlock Text="Введите количество каждой оценки:"/>
 
-		<!-- Меню -->
-		<Menu Grid.Row="0" Background="{DynamicResource BarBrush}">
-			<MenuItem Header="Расчёт">
-				<MenuItem Header="Рассчитать" Click="Calculate_Click"/>
-				<MenuItem Header="Очистить" Click="Clear_Click"/>
-				<MenuItem Header="Настройки" Click="Settings_Click"/>
-				<Separator/>
-				<MenuItem Header="Выход" Click="Exit_Click"/>
-			</MenuItem>
-		</Menu>
+            <Grid ColumnDefinitions="Auto,Auto,Auto,Auto" RowDefinitions="Auto,Auto"
+                  ColumnSpacing="12" RowSpacing="8" HorizontalAlignment="Left">
+                <TextBlock Grid.Row="0" Grid.Column="0" Text="«5»:" VerticalAlignment="Center"/>
+                <TextBox Grid.Row="0" Grid.Column="1" x:Name="InputFive" Width="80"/>
 
-		<Grid Grid.Row="1" ColumnDefinitions="260,*">
+                <TextBlock Grid.Row="0" Grid.Column="2" Text="«4»:" VerticalAlignment="Center"/>
+                <TextBox Grid.Row="0" Grid.Column="3" x:Name="InputFour" Width="80"/>
 
-			<!-- Выбор расчёта -->
-			<StackPanel Grid.Column="0" Background="{DynamicResource SideBrush}">
-				<StackPanel Margin="15" Spacing="10">
-					<TextBlock Text="Показатель" FontWeight="Bold" FontSize="16" Foreground="{DynamicResource TitleBrush}"/>
-					<RadioButton x:Name="AverageRadio" Content="Средний балл" IsChecked="True"/>
-					<RadioButton x:Name="AbsoluteRadio" Content="Абсолютная успеваемость"/>
-					<RadioButton x:Name="QualityRadio" Content="Качественная успеваемость"/>
-					<RadioButton x:Name="CountRadio" Content="Количество оценок"/>
-				</StackPanel>
-			</StackPanel>
+                <TextBlock Grid.Row="1" Grid.Column="0" Text="«3»:" VerticalAlignment="Center"/>
+                <TextBox Grid.Row="1" Grid.Column="1" x:Name="InputThree" Width="80"/>
 
-			<!-- Ввод и результат -->
-			<StackPanel Grid.Column="1" Margin="20" Spacing="10">
-				<TextBlock Text="Оценки подряд, например 45354523:"/>
-				<TextBox x:Name="InputGrades" Width="320" HorizontalAlignment="Left"/>
+                <TextBlock Grid.Row="1" Grid.Column="2" Text="«2»:" VerticalAlignment="Center"/>
+                <TextBox Grid.Row="1" Grid.Column="3" x:Name="InputTwo" Width="80"/>
+            </Grid>
 
-				<CheckBox x:Name="TotalCheck" Content="Вывести общее число работ"/>
+            <CheckBox x:Name="TotalCheck" Content="Вывести общее число работ"/>
 
-				<StackPanel Orientation="Horizontal" Spacing="10">
-					<Button Content="Рассчитать" Classes="accent" Click="Calculate_Click" IsDefault="True"/>
-					<Button Content="Очистить" Click="Clear_Click"/>
-				</StackPanel>
+            <Border Background="White" BorderBrush="#C7C9F5" BorderThickness="1"
+                    CornerRadius="8" Padding="12" MinHeight="110">
+                <TextBlock x:Name="ResultText" TextWrapping="Wrap" FontSize="16" Foreground="#2E2E6E"/>
+            </Border>
+        </StackPanel>
 
-				<Border Background="{DynamicResource CardBrush}" BorderBrush="{DynamicResource BarBrush}" BorderThickness="1"
-                        CornerRadius="8" Padding="12" MinHeight="70">
-					<TextBlock x:Name="ResultText" TextWrapping="Wrap" FontSize="16" Foreground="{DynamicResource TitleBrush}"/>
-				</Border>
-			</StackPanel>
-		</Grid>
-
-		<!-- Статус-бар -->
-		<Border Grid.Row="2" Background="{DynamicResource BarBrush}" Height="30">
-			<TextBlock x:Name="StatusBar" Text="Введите данные" VerticalAlignment="Center" Margin="8,0"/>
-		</Border>
-	</Grid>
+        <!-- Статус-бар -->
+        <Border Grid.Row="3" Background="#C7C9F5" Height="30">
+            <TextBlock x:Name="StatusBar" Text="Введите оценки" VerticalAlignment="Center" Margin="8,0"/>
+        </Border>
+    </Grid>
 </Window>
